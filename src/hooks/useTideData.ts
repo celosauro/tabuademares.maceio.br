@@ -23,6 +23,9 @@ export function useTideData(period: PeriodKey): UseTideDataReturn {
   useEffect(() => {
     // Se já temos dados carregados para este período, não precisa carregar novamente
     if (loadedPeriod === period && data) {
+      // Limpa o estado deixado por um carregamento cancelado ou com falha
+      setIsLoading(false);
+      setError(null);
       return;
     }
 
