@@ -1,6 +1,6 @@
-# Tábua de Marés - Maceió 2026
+# Tábua de Marés - Maceió 2027
 
-Aplicação web para consulta de tábua de marés de Maceió, Alagoas, referente ao ano de 2026.
+Aplicação web para consulta de tábua de marés de Maceió, Alagoas, referente aos anos de 2026 e 2027.
 
 🌐 **Acesse:** [tabuademares.maceio.br](https://tabuademares.maceio.br)
 
@@ -83,9 +83,12 @@ src/
 ├── types/
 │   └── tide.ts            # Interfaces TypeScript
 ├── utils/
+│   ├── period.ts          # Anos disponíveis e chave ano-mês
+│   ├── tideData.ts        # Carregamento e transformação dos JSONs
 │   └── tideHelpers.ts     # Funções utilitárias
 ├── data/
-│   └── 2026/              # JSONs de marés por mês
+│   ├── 2026/              # JSONs de marés por mês
+│   └── 2027/
 ├── App.tsx                # Componente principal
 ├── main.tsx               # Entry point
 └── index.css              # Estilos globais e tipografia fluida
@@ -132,8 +135,8 @@ Exibe uma leitura de maré (hora e altura).
 Select nativo acessível para escolha do mês com toggles de filtro.
 
 **Props:**
-- `selectedMonth: MonthKey` - Mês selecionado
-- `onMonthChange: (month: MonthKey) => void` - Callback de mudança
+- `selectedPeriod: PeriodKey` - Período selecionado (ex.: `"2027-01"`)
+- `onPeriodChange: (period: PeriodKey) => void` - Callback de mudança
 - `filterLowTide?: boolean` - Estado do filtro de maré baixa
 - `onFilterChange?: (value: boolean) => void` - Callback do filtro
 - `viewMode?: 'cards' | 'table'` - Modo de visualização
@@ -157,8 +160,9 @@ Select nativo acessível para escolha do mês com toggles de filtro.
 
 Os dados de marés são carregados via lazy loading (code splitting) por mês:
 
-- Arquivos JSON em `src/data/2026/`
-- Nomenclatura: `january_2026.json`, `february_2026.json`, etc.
+- Arquivos JSON em `src/data/<ano>/`
+- Nomenclatura: `january_2027.json`, `february_2027.json`, etc.
+- Para incluir um ano, adicione os 12 arquivos e o ano em `AVAILABLE_YEARS` (`src/utils/period.ts`)
 - Threshold para maré alta: ≥ 1.2m
 - Threshold para maré muito baixa: < 0.2m
 
@@ -166,16 +170,18 @@ Os dados de marés são carregados via lazy loading (code splitting) por mês:
 
 ```json
 {
-  "year": 2026,
-  "month": 1,
-  "monthName": "Janeiro",
+  "ano": 2027,
+  "mes": 1,
+  "mesNome": "Janeiro",
+  "fonte": "Marinha do Brasil - Centro de Hidrografia da Marinha (CHM)",
+  "dataExtracao": "2026-12-30",
   "dias": [
     {
       "dia": 1,
-      "diaSemana": "Quinta-feira",
+      "diaSemana": "Sexta",
       "mares": [
-        { "hora": "04:07", "altura": 2.23 },
-        { "hora": "10:15", "altura": 0.45 }
+        { "hora": "04:49", "altura": 0.66 },
+        { "hora": "10:55", "altura": 1.50 }
       ]
     }
   ]
@@ -207,4 +213,4 @@ Este projeto inclui uma skill Alexa para consulta de marés por voz. Veja [alexa
 
 ## �📄 Licença
 
-MIT © 2026
+MIT © 2027

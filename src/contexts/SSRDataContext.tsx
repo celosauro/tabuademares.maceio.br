@@ -1,8 +1,9 @@
 import { createContext, useContext, ReactNode } from 'react';
-import { TideData, MonthKey } from '../types/tide';
+import { TideData } from '../types/tide';
+import { PeriodKey } from '../utils/period';
 
 interface SSRDataContextType {
-  initialData: Map<MonthKey, TideData>;
+  initialData: Map<PeriodKey, TideData>;
 }
 
 const SSRDataContext = createContext<SSRDataContextType>({
@@ -11,7 +12,7 @@ const SSRDataContext = createContext<SSRDataContextType>({
 
 interface SSRDataProviderProps {
   children: ReactNode;
-  initialData?: Map<MonthKey, TideData>;
+  initialData?: Map<PeriodKey, TideData>;
 }
 
 export function SSRDataProvider({ children, initialData = new Map() }: SSRDataProviderProps) {

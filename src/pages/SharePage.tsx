@@ -3,10 +3,11 @@ import { ShareNetwork, Waves } from '@phosphor-icons/react';
 import { ErrorMessage, LoadingSpinner } from '../components';
 import { STORY_HEIGHT, STORY_WIDTH, StoryCard } from '../components/StoryCard';
 import { useTideData } from '../hooks/useTideData';
-import { MONTHS } from '../types/tide';
+import { AVAILABLE_YEARS, getCurrentPeriodKey, isAvailableYear, toPeriodKey } from '../utils/period';
 import { generateStoryBlob, shareOrDownload } from '../utils/shareImage';
 
-const DATA_YEAR = 2026;
+const FIRST_YEAR = AVAILABLE_YEARS[0];
+const LAST_YEAR = AVAILABLE_YEARS[AVAILABLE_YEARS.length - 1];
 const PREVIEW_WIDTH = 300;
 const PREVIEW_SCALE = PREVIEW_WIDTH / STORY_WIDTH;
 
@@ -30,11 +31,11 @@ export function SharePage() {
   const storyRef = useRef<HTMLDivElement>(null);
 
   const parsed = useMemo(() => parseDateInputValue(selectedDate), [selectedDate]);
-  const monthKey = parsed ? MONTHS[parsed.month - 1].key : MONTHS[0].key;
-  const { data, isLoading, error } = useTideData(monthKey);
+  const isSupportedYear = parsed !== null && isAvailableYear(parsed.year);
+  const period = isSupportedYear ? toPeriodKey(parsed.year, parsed.month) : getCurrentPeriodKey();
+  const { data, isLoading, error } = useTideData(period);
 
   const day = parsed && data ? data.days.find((item) => item.day === parsed.day) : undefined;
-  const isSupportedYear = parsed?.year === DATA_YEAR;
 
   const handleShare = async () => {
     if (!storyRef.current || !parsed) return;
@@ -71,8 +72,8 @@ export function SharePage() {
             id="share-date"
             type="date"
             value={selectedDate}
-            min={`${DATA_YEAR}-01-01`}
-            max={`${DATA_YEAR}-12-31`}
+            min={`${FIRST_YEAR}-01-01`}
+            max={`${LAST_YEAR}-12-31`}
             onChange={(event) => setSelectedDate(event.target.value)}
             className="w-full rounded-lg border border-tide-200 px-3 py-2 text-tide-800 focus:outline-none focus:ring-2 focus:ring-tide-500"
             style={{ fontSize: 16 }}
@@ -83,7 +84,7 @@ export function SharePage() {
         {error && !isLoading && <ErrorMessage message={error} />}
 
         {!isLoading && !error && !isSupportedYear && (
-          <ErrorMessage message={`Só há dados de maré para o ano de ${DATA_YEAR}.`} />
+          <ErrorMessage message={`Só há dados de maré para os anos de ${AVAILABLE_YEARS.join(' e ')}.`} />
         )}
 
         {!isLoading && !error && isSupportedYear && !day && (

@@ -1,9 +1,9 @@
 import { CalendarBlank, ListBullets, Info } from '@phosphor-icons/react';
-import { MonthKey, MONTHS } from '../types/tide';
+import { PeriodKey, PERIODS } from '../utils/period';
 
 interface MonthSelectorProps {
-  selectedMonth: MonthKey;
-  onMonthChange: (month: MonthKey) => void;
+  selectedPeriod: PeriodKey;
+  onPeriodChange: (period: PeriodKey) => void;
   filterLowTide?: boolean;
   onFilterChange?: (value: boolean) => void;
   viewMode?: 'cards' | 'table';
@@ -11,15 +11,15 @@ interface MonthSelectorProps {
 }
 
 export function MonthSelector({ 
-  selectedMonth, 
-  onMonthChange,
+  selectedPeriod,
+  onPeriodChange,
   filterLowTide = false,
   onFilterChange,
   viewMode = 'cards',
   onViewModeChange
 }: MonthSelectorProps) {
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    onMonthChange(e.target.value as MonthKey);
+    onPeriodChange(e.target.value as PeriodKey);
   };
 
   return (
@@ -34,7 +34,7 @@ export function MonthSelector({
         <div className="relative">
           <select
             id="month-selector"
-            value={selectedMonth}
+            value={selectedPeriod}
             onChange={handleChange}
             className="
               appearance-none
@@ -50,9 +50,9 @@ export function MonthSelector({
             "
             style={{ fontSize: '16px' }}
           >
-            {MONTHS.map((month) => (
-              <option key={month.key} value={month.key}>
-                {month.label}
+            {PERIODS.map((period) => (
+              <option key={period.key} value={period.key}>
+                {period.label}
               </option>
             ))}
           </select>
