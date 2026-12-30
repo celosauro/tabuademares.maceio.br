@@ -1,0 +1,305 @@
+{
+  "ano": 2027,
+  "mes": 6,
+  "mesNome": "Junho",
+  "fonte": "Marinha do Brasil - Centro de Hidrografia da Marinha (CHM)",
+  "dataExtracao": "2026-12-30",
+  "dias": [
+    {
+      "dia": 1,
+      "diaSemana": "Terça",
+      "mares": [
+        { "hora": "00:55", "altura": 1.89 },
+        { "hora": "07:02", "altura": 0.62 },
+        { "hora": "13:06", "altura": 1.95 },
+        { "hora": "19:23", "altura": 0.52 }
+      ]
+    },
+    {
+      "dia": 2,
+      "diaSemana": "Quarta",
+      "mares": [
+        { "hora": "01:38", "altura": 1.99 },
+        { "hora": "07:47", "altura": 0.48 },
+        { "hora": "13:55", "altura": 2.04 },
+        { "hora": "20:08", "altura": 0.44 }
+      ]
+    },
+    {
+      "dia": 3,
+      "diaSemana": "Quinta",
+      "mares": [
+        { "hora": "02:16", "altura": 2.08 },
+        { "hora": "08:34", "altura": 0.36 },
+        { "hora": "14:44", "altura": 2.11 },
+        { "hora": "20:55", "altura": 0.38 }
+      ]
+    },
+    {
+      "dia": 4,
+      "diaSemana": "Sexta",
+      "mares": [
+        { "hora": "03:01", "altura": 2.15 },
+        { "hora": "09:21", "altura": 0.25 },
+        { "hora": "15:29", "altura": 2.15 },
+        { "hora": "21:42", "altura": 0.36 }
+      ]
+    },
+    {
+      "dia": 5,
+      "diaSemana": "Sábado",
+      "mares": [
+        { "hora": "03:47", "altura": 2.20 },
+        { "hora": "10:10", "altura": 0.18 },
+        { "hora": "16:19", "altura": 2.16 },
+        { "hora": "22:29", "altura": 0.38 }
+      ]
+    },
+    {
+      "dia": 6,
+      "diaSemana": "Domingo",
+      "mares": [
+        { "hora": "04:32", "altura": 2.21 },
+        { "hora": "11:02", "altura": 0.16 },
+        { "hora": "17:10", "altura": 2.13 },
+        { "hora": "23:16", "altura": 0.43 }
+      ]
+    },
+    {
+      "dia": 7,
+      "diaSemana": "Segunda",
+      "mares": [
+        { "hora": "05:25", "altura": 2.19 },
+        { "hora": "11:57", "altura": 0.19 },
+        { "hora": "18:04", "altura": 2.06 }
+      ]
+    },
+    {
+      "dia": 8,
+      "diaSemana": "Terça",
+      "mares": [
+        { "hora": "00:08", "altura": 0.51 },
+        { "hora": "06:17", "altura": 2.16 },
+        { "hora": "12:49", "altura": 0.27 },
+        { "hora": "19:01", "altura": 1.99 }
+      ]
+    },
+    {
+      "dia": 9,
+      "diaSemana": "Quarta",
+      "mares": [
+        { "hora": "01:02", "altura": 0.60 },
+        { "hora": "07:16", "altura": 2.10 },
+        { "hora": "13:47", "altura": 0.38 },
+        { "hora": "19:57", "altura": 1.91 }
+      ]
+    },
+    {
+      "dia": 10,
+      "diaSemana": "Quinta",
+      "mares": [
+        { "hora": "02:02", "altura": 0.69 },
+        { "hora": "08:12", "altura": 2.04 },
+        { "hora": "14:49", "altura": 0.49 },
+        { "hora": "20:59", "altura": 1.84 }
+      ]
+    },
+    {
+      "dia": 11,
+      "diaSemana": "Sexta",
+      "mares": [
+        { "hora": "03:06", "altura": 0.74 },
+        { "hora": "09:14", "altura": 1.97 },
+        { "hora": "15:53", "altura": 0.58 },
+        { "hora": "22:02", "altura": 1.80 }
+      ]
+    },
+    {
+      "dia": 12,
+      "diaSemana": "Sábado",
+      "mares": [
+        { "hora": "04:12", "altura": 0.76 },
+        { "hora": "10:21", "altura": 1.91 },
+        { "hora": "16:55", "altura": 0.64 },
+        { "hora": "23:08", "altura": 1.81 }
+      ]
+    },
+    {
+      "dia": 13,
+      "diaSemana": "Domingo",
+      "mares": [
+        { "hora": "05:16", "altura": 0.75 },
+        { "hora": "11:25", "altura": 1.87 },
+        { "hora": "17:59", "altura": 0.65 }
+      ]
+    },
+    {
+      "dia": 14,
+      "diaSemana": "Segunda",
+      "mares": [
+        { "hora": "00:04", "altura": 1.84 },
+        { "hora": "06:21", "altura": 0.70 },
+        { "hora": "12:29", "altura": 1.87 },
+        { "hora": "18:55", "altura": 0.64 }
+      ]
+    },
+    {
+      "dia": 15,
+      "diaSemana": "Terça",
+      "mares": [
+        { "hora": "00:57", "altura": 1.89 },
+        { "hora": "07:14", "altura": 0.62 },
+        { "hora": "13:21", "altura": 1.88 },
+        { "hora": "19:44", "altura": 0.60 }
+      ]
+    },
+    {
+      "dia": 16,
+      "diaSemana": "Quarta",
+      "mares": [
+        { "hora": "01:42", "altura": 1.95 },
+        { "hora": "08:04", "altura": 0.54 },
+        { "hora": "14:14", "altura": 1.89 },
+        { "hora": "20:23", "altura": 0.56 }
+      ]
+    },
+    {
+      "dia": 17,
+      "diaSemana": "Quinta",
+      "mares": [
+        { "hora": "02:21", "altura": 2.00 },
+        { "hora": "08:51", "altura": 0.47 },
+        { "hora": "14:57", "altura": 1.92 },
+        { "hora": "21:02", "altura": 0.53 }
+      ]
+    },
+    {
+      "dia": 18,
+      "diaSemana": "Sexta",
+      "mares": [
+        { "hora": "03:02", "altura": 2.03 },
+        { "hora": "09:29", "altura": 0.41 },
+        { "hora": "15:36", "altura": 1.94 },
+        { "hora": "21:42", "altura": 0.52 }
+      ]
+    },
+    {
+      "dia": 19,
+      "diaSemana": "Sábado",
+      "mares": [
+        { "hora": "03:42", "altura": 2.06 },
+        { "hora": "10:06", "altura": 0.38 },
+        { "hora": "16:14", "altura": 1.94 },
+        { "hora": "22:16", "altura": 0.52 }
+      ]
+    },
+    {
+      "dia": 20,
+      "diaSemana": "Domingo",
+      "mares": [
+        { "hora": "04:16", "altura": 2.07 },
+        { "hora": "10:42", "altura": 0.38 },
+        { "hora": "16:53", "altura": 1.94 },
+        { "hora": "22:51", "altura": 0.55 }
+      ]
+    },
+    {
+      "dia": 21,
+      "diaSemana": "Segunda",
+      "mares": [
+        { "hora": "04:55", "altura": 2.05 },
+        { "hora": "11:17", "altura": 0.40 },
+        { "hora": "17:27", "altura": 1.91 },
+        { "hora": "23:25", "altura": 0.60 }
+      ]
+    },
+    {
+      "dia": 22,
+      "diaSemana": "Terça",
+      "mares": [
+        { "hora": "05:32", "altura": 2.02 },
+        { "hora": "11:53", "altura": 0.45 },
+        { "hora": "18:04", "altura": 1.88 }
+      ]
+    },
+    {
+      "dia": 23,
+      "diaSemana": "Quarta",
+      "mares": [
+        { "hora": "00:01", "altura": 0.66 },
+        { "hora": "06:10", "altura": 1.98 },
+        { "hora": "12:29", "altura": 0.52 },
+        { "hora": "18:47", "altura": 1.83 }
+      ]
+    },
+    {
+      "dia": 24,
+      "diaSemana": "Quinta",
+      "mares": [
+        { "hora": "00:40", "altura": 0.72 },
+        { "hora": "06:51", "altura": 1.93 },
+        { "hora": "13:08", "altura": 0.59 },
+        { "hora": "19:25", "altura": 1.77 }
+      ]
+    },
+    {
+      "dia": 25,
+      "diaSemana": "Sexta",
+      "mares": [
+        { "hora": "01:21", "altura": 0.79 },
+        { "hora": "07:36", "altura": 1.87 },
+        { "hora": "13:53", "altura": 0.67 },
+        { "hora": "20:12", "altura": 1.72 }
+      ]
+    },
+    {
+      "dia": 26,
+      "diaSemana": "Sábado",
+      "mares": [
+        { "hora": "02:16", "altura": 0.85 },
+        { "hora": "08:19", "altura": 1.81 },
+        { "hora": "14:40", "altura": 0.72 },
+        { "hora": "21:06", "altura": 1.68 }
+      ]
+    },
+    {
+      "dia": 27,
+      "diaSemana": "Domingo",
+      "mares": [
+        { "hora": "03:12", "altura": 0.87 },
+        { "hora": "09:16", "altura": 1.76 },
+        { "hora": "15:42", "altura": 0.75 },
+        { "hora": "22:10", "altura": 1.67 }
+      ]
+    },
+    {
+      "dia": 28,
+      "diaSemana": "Segunda",
+      "mares": [
+        { "hora": "04:19", "altura": 0.85 },
+        { "hora": "10:19", "altura": 1.74 },
+        { "hora": "16:46", "altura": 0.75 },
+        { "hora": "23:14", "altura": 1.71 }
+      ]
+    },
+    {
+      "dia": 29,
+      "diaSemana": "Terça",
+      "mares": [
+        { "hora": "05:23", "altura": 0.78 },
+        { "hora": "11:25", "altura": 1.76 },
+        { "hora": "17:55", "altura": 0.70 }
+      ]
+    },
+    {
+      "dia": 30,
+      "diaSemana": "Quarta",
+      "mares": [
+        { "hora": "00:12", "altura": 1.78 },
+        { "hora": "06:29", "altura": 0.66 },
+        { "hora": "12:32", "altura": 1.82 },
+        { "hora": "18:57", "altura": 0.62 }
+      ]
+    }
+  ]
+}

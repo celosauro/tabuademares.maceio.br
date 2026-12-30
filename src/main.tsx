@@ -4,20 +4,21 @@ import './index.css'
 import App from './App.tsx'
 import { SharePage } from './pages/SharePage'
 import { SSRDataProvider } from './contexts/SSRDataContext'
-import { TideData, MonthKey } from './types/tide'
+import { TideData } from './types/tide'
+import { PeriodKey } from './utils/period'
 import { isShareRoute } from './utils/routes'
 
 // Lê os dados SSR serializados no HTML pelo vite-prerender-plugin
-function getSSRData(): Map<MonthKey, TideData> {
-  const initialData = new Map<MonthKey, TideData>();
+function getSSRData(): Map<PeriodKey, TideData> {
+  const initialData = new Map<PeriodKey, TideData>();
   
   try {
     const prerenderDataEl = document.getElementById('prerender-data');
     if (prerenderDataEl) {
       const data = JSON.parse(prerenderDataEl.textContent || '{}');
-      if (data.month && data.tideData) {
-        initialData.set(data.month as MonthKey, data.tideData as TideData);
-        console.log('[Hydrate] Dados SSR carregados para:', data.month);
+      if (data.period && data.tideData) {
+        initialData.set(data.period as PeriodKey, data.tideData as TideData);
+        console.log('[Hydrate] Dados SSR carregados para:', data.period);
       }
     }
   } catch (e) {

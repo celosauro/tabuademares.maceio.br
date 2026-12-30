@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Waves } from '@phosphor-icons/react';
-import { MonthKey, MONTHS } from './types/tide';
 import { useTideData } from './hooks/useTideData';
+import { PeriodKey, getCurrentPeriodKey, toPeriodKey } from './utils/period';
 import { isToday } from './utils/tideHelpers';
 import {
   MonthSelector,
@@ -27,11 +27,6 @@ function getElementDocumentTop(element: HTMLElement): number {
   return top;
 }
 
-function getCurrentMonthKey(): MonthKey {
-  const currentMonth = new Date().getMonth();
-  return MONTHS[currentMonth].key;
-}
-
 function getStoredViewMode(): 'cards' | 'table' {
   if (typeof window === 'undefined') return 'cards';
   const stored = localStorage.getItem('tideViewMode');
@@ -39,10 +34,10 @@ function getStoredViewMode(): 'cards' | 'table' {
 }
 
 function App() {
-  const [selectedMonth, setSelectedMonth] = useState<MonthKey>(getCurrentMonthKey());
+  const [selectedPeriod, setSelectedPeriod] = useState<PeriodKey>(getCurrentPeriodKey);
   const [filterLowTide, setFilterLowTide] = useState(false);
   const [viewMode, setViewMode] = useState<'cards' | 'table'>(getStoredViewMode);
-  const { data, isLoading, error } = useTideData(selectedMonth);
+  const { data, isLoading, error } = useTideData(selectedPeriod);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -63,7 +58,7 @@ function App() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (isLoading || error || !data) return;
-    if (selectedMonth !== MONTHS[data.month - 1]?.key) return;
+    if (selectedPeriod !== toPeriodKey(data.year, data.month)) return;
 
     const now = new Date();
     const isCurrentMonth =
@@ -92,12 +87,12 @@ function App() {
     });
 
     return () => window.cancelAnimationFrame(frameId);
-  }, [data, error, isLoading, selectedMonth]);
+  }, [data, error, isLoading, selectedPeriod]);
 
-  const handleMonthChange = (month: MonthKey) => {
-    setSelectedMonth(month);
+  const handlePeriodChange = (period: PeriodKey) => {
+    setSelectedPeriod(period);
 
-    if (typeof window !== 'undefined' && month !== getCurrentMonthKey()) {
+    if (typeof window !== 'undefined' && period !== getCurrentPeriodKey()) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
@@ -120,8 +115,8 @@ function App() {
         <div className="bg-white shadow-sm border-b border-tide-100">
           <div className="max-w-7xl mx-auto px-4 py-3">
             <MonthSelector
-              selectedMonth={selectedMonth}
-              onMonthChange={handleMonthChange}
+              selectedPeriod={selectedPeriod}
+              onPeriodChange={handlePeriodChange}
               filterLowTide={filterLowTide}
               onFilterChange={setFilterLowTide}
               viewMode={viewMode}
@@ -238,7 +233,7 @@ function App() {
               Dados oficiais: Marinha do Brasil - Centro de Hidrografia da Marinha (CHM)
             </p>
             <p className="text-fluid-xs text-tide-400">
-              © 2026 Tábua de Marés Maceió
+              © 2027 Tábua de Marés Maceió
             </p>
           </div>
         </div>
